@@ -41,7 +41,6 @@ function App() {
         search={search}
         setSearch={setSearch}
       ></Header>
-      <p className="text-3xl font-bold underline">TESTE TESTE TESTE</p>
       <ProductContainer data={products}></ProductContainer>
     </div>
   );
