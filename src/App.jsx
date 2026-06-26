@@ -2,8 +2,17 @@ import { useState, useEffect } from "react";
 import "./App.css";
 import Header from "./components/Header";
 import ProductContainer from "./components/ProductContainer";
+import { getProducts } from "./services/api";
 
 function App() {
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const data = getProducts();
+    console.log(data);
+  });
+
   return (
     <div>
       <Header></Header>

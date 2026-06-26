@@ -1,1 +1,12 @@
 import axios from "axios";
+
+export const api = axios.create({
+  baseURL: "https://fakestoreapi.com",
+});
+
+export const getProducts = async () => {
+  const result = await api.get("/products");
+  return result.data;
+};
+
+export default api;
