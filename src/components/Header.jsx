@@ -3,7 +3,7 @@ import "../App.css";
 export default function Header({ filter, setFilter, search, setSearch }) {
   return (
     <header className="flex justify-between items-center p-2 bg-white shadow-sm mb-6 px-8">
-      <h1 className="text-2xl font-bold text-black">LOJA FAKE</h1>
+      <p className="text-2xl font-bold text-black">LOJA FAKE</p>
 
       <div className="flex gap-2">
         <div className="relative">
@@ -21,9 +21,9 @@ export default function Header({ filter, setFilter, search, setSearch }) {
           onChange={(e) => setFilter(e.target.value)}
           className="p-2 border border-gray-300 rounded-xl"
         >
-          <option value="">Todas Categorias</option>
-          <option value="">Masculino</option>
-          <option value="">Feminino</option>
+          <option value="Todas">Todas Categorias</option>
+          <option value="men's clothing">Masculino</option>
+          <option value="women's clothing">Feminino</option>
         </select>
       </div>
     </header>
