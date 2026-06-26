@@ -26,22 +26,30 @@ function App() {
   }, []);
 
   if (loading) {
-    return <p>Carregando...</p>;
+    return (
+      <div className="flex h-screen items-center justify-center text-2xl font-bold text-white-600">
+        Carregando...
+      </div>
+    );
   }
 
   if (error) {
-    return <p>Erro: {error}</p>;
+    return (
+      <div className="flex h-screen items-center justify-center text-2xl font-bold text-red-600">
+        Erro: {error}
+      </div>
+    );
   }
 
   return (
-    <div>
+    <div className="bg-gray-50 min-h-screen">
       <Header
         filter={filter}
         setFilter={setFilter}
         search={search}
         setSearch={setSearch}
-      ></Header>
-      <ProductContainer data={products}></ProductContainer>
+      />
+      <ProductContainer data={products} search={search} filter={filter} />
     </div>
   );
 }
