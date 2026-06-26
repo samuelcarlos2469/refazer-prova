@@ -6,6 +6,8 @@ import { getProducts } from "./services/api";
 
 function App() {
   const [products, setProducts] = useState([]);
+  const [filter, setFilter] = useState("Todas");
+  const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -33,9 +35,14 @@ function App() {
 
   return (
     <div>
-      <Header></Header>
-      <p class="font-bold underline">TESTE TESTE TESTE</p>
-      <ProductContainer></ProductContainer>
+      <Header
+        filter={filter}
+        setFilter={setFilter}
+        search={search}
+        setSearch={setSearch}
+      ></Header>
+      <p className="text-3xl font-bold underline">TESTE TESTE TESTE</p>
+      <ProductContainer data={products}></ProductContainer>
     </div>
   );
 }
