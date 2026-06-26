@@ -11,14 +11,24 @@ function App() {
 
   useEffect(() => {
     const loadData = async () => {
-      const data = await getProducts();
-      setProducts(data);
+      try {
+        const data = await getProducts();
+        setProducts(data);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
     };
     loadData();
   }, []);
 
   if (loading) {
     return <p>Carregando...</p>;
+  }
+
+  if (error) {
+    return <p>Erro: {error}</p>;
   }
 
   return (
