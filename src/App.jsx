@@ -7,11 +7,19 @@ import { getProducts } from "./services/api";
 function App() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
-    const data = getProducts();
-    console.log(data);
-  });
+    const loadData = async () => {
+      const data = await getProducts();
+      setProducts(data);
+    };
+    loadData();
+  }, []);
+
+  if (loading) {
+    return <p>Carregando...</p>;
+  }
 
   return (
     <div>
